@@ -261,10 +261,27 @@ tactique de recherche, jamais de `sorry`/`admit`.
 **Durcissement du générateur** (post-0.12.0, sur `main`) : identifiants
 Unicode préservés (`h₁`), lemmes de namespace qualifiés, `open` rejoués,
 univers `.{u}` inférés, recherche bornée (`max_prefixes`, file ordonnée par
-coût — anti-explosion R4). **Scoreur à pertinence typée** (en
-développement) : tête logique à travers les `∀` (`=` → `Eq`),
-recouvrement pondéré par rareté (IDF), bonus de lieurs typés — le bruit
-lexical (`face_volume_*` pour l'unicité) ne domine plus le top-3.
+coût — anti-explosion R4).
+
+**Borne mémoire B6** (mergée, PR #225) : la recherche `--multi` se faisait
+terminer (OOM) avant de mesurer quoi que ce soit. Désormais : admissibles
+en top-K borné (squelettes générés à la demande), file de recherche
+plafonnée à `2 × max_prefixes` avec compaction vers la moitié la moins
+coûteuse, compteurs honnêtes (`admissibles_total`,
+`admissibles_tronques`, `file_bornee`). `local_uniqueness` multi-lemmes
+termine : ~407 s, pic RSS ~690 Mo, ~5,9 M admissibles explorés, 3 chemins.
+
+**Scoreur à pertinence typée** (mergé, PR #225) : tête logique à travers
+les `∀` (`=` → `Eq`), bonus de tête = `2 × IDF(tête)` calculé sur le
+corpus (tête `Eq` : IDF 0,09 → bonus 0,18 au lieu de +2), recouvrement
+pondéré par rareté, bonus de lieurs typés, proximité de module ramenée à
+un a priori faible (même fichier +1, clôture d'imports +0,5) — la preuve
+typée directe prime sur la proximité circonstancielle. Sur
+`local_uniqueness`, la décharge canonique
+`PicardTrilogy138.local_uniqueness_discharge` atteint le top-3 du pool
+noté (2ᵉ/1541) ; les égalités génériques (`gradField_const`,
+`pairing_zero`…) quittent le sommet. Un test opérationnel verrouille ce
+classement.
 
 ---
 
@@ -292,7 +309,7 @@ oracle, entropie) en une seule surface — HTML autonome, zéro réseau.
 |---|---|---|
 | **0.11.0** | *La Veille* | `snapshot`/`veille` (verdicts typés, fail-loud), `oracle` (+ EFT double-double), `sonde` (A/B, interdiction de P(A)), `entropie` (étalons Bit Générateur), `ou-aller`, garde anti-divergence `mission` |
 | **0.12.0** | *Chemins vérifiables* | `piste-sorry` (inventaire rigoureux), `chemins-verifiables` (mono-lemme), `--multi` (budget B(S), coût C(P), fragment D) — release GitHub **et** PyPI |
-| *dev* (main) | — | Durcissement B1–B5 du générateur, scoreur à pertinence typée (tête logique, IDF, lieurs typés) |
+| *dev* (main) | — | Durcissement B1–B5 du générateur, **borne mémoire B6**, scoreur à pertinence typée (bonus de tête 2×IDF, a priori faible de module). Suite complète verte au merge (503 tests). |
 
 > Note d'honnêteté : les numéros 0.1.1–0.2.2 publiés avant octobre 2026
 > couvraient du scaffolding généré par bots, supprimé lors du nettoyage du
