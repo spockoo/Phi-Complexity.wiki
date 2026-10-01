@@ -365,5 +365,17 @@ cands = candidats_cablage("leray_existence", "./lean-projet/")
 
 ---
 
+## 8. Licence
+
+- **Code source** : [MIT](https://github.com/spockoo/Phi-Complexity/blob/main/LICENSE)
+  © 2026 Tomy Verreault — permissive, attribution obligatoire.
+- **Ce wiki et la documentation** :
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — réutilisation
+  libre, y compris commerciale, à condition de créditer l'auteur. Les
+  licences Creative Commons sont faites pour les contenus rédactionnels,
+  pas pour le logiciel : le code reste sous MIT.
+
+---
+
 *Wiki maintenu avec l'instrument lui-même — chaque affirmation ci-dessus est
 adossée à un test ou à une limite écrite dans le code.*
