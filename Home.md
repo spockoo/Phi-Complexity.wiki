@@ -309,7 +309,13 @@ oracle, entropie) en une seule surface — HTML autonome, zéro réseau.
 |---|---|---|
 | **0.11.0** | *La Veille* | `snapshot`/`veille` (verdicts typés, fail-loud), `oracle` (+ EFT double-double), `sonde` (A/B, interdiction de P(A)), `entropie` (étalons Bit Générateur), `ou-aller`, garde anti-divergence `mission` |
 | **0.12.0** | *Chemins vérifiables* | `piste-sorry` (inventaire rigoureux), `chemins-verifiables` (mono-lemme), `--multi` (budget B(S), coût C(P), fragment D) — release GitHub **et** PyPI |
-| *dev* (main) | — | Durcissement B1–B5 du générateur, **borne mémoire B6**, scoreur à pertinence typée (bonus de tête 2×IDF, a priori faible de module). Suite complète verte au merge (503 tests). |
+| **0.13.0** | *Extraction robuste* | `dependances.py` (graphe exact), extraction regex sans limite de taille, délimitation exacte des corps |
+| **0.14.1** | *Parseur Lean autonome* | Parseur Lean 4 autonome (~830 l., stdlib uniquement), verrouillage « zéro tree-sitter silencieux » |
+| **0.15.0** | *Le Témoin : radar + sismique* | `phi radar` (5 détecteurs mécaniques), `phi sismique` (mémoire des rythmes git), `phi consigner`/`phi registre`, garde constitutionnelle |
+| **0.16.0** | *Modules v110 + phi telemetry* | `sentinelle`, `markov`, `phiwrite`, `carnet`, `journal` ; `phi telemetry` (état interne exporteur Lean) |
+| **0.16.1** | *Correctif changelog* | Ajout de l'entrée changelog v0.16.0 manquante. Aucun changement de code. |
+| **0.17.0** | *Double licence* | **GPL v3 OU Licence Commerciale** (voir §8). `CONTRIBUTING.md` avec clause double licence. |
+| *dev* (main) | — | Suite complète verte au merge. |
 
 > Note d'honnêteté : les numéros 0.1.1–0.2.2 publiés avant octobre 2026
 > couvraient du scaffolding généré par bots, supprimé lors du nettoyage du
@@ -384,13 +390,21 @@ cands = candidats_cablage("leray_existence", "./lean-projet/")
 
 ## 8. Licence
 
-- **Code source** : [MIT](https://github.com/spockoo/Phi-Complexity/blob/main/LICENSE)
-  © 2026 Tomy Verreault — permissive, attribution obligatoire.
+**Double licence** — © 2026 Tomy Verreault :
+
+1. **GNU General Public License v3** (ou ultérieure) — usage libre et open
+   source. Voir [LICENSE](https://github.com/spockoo/Phi-Complexity/blob/main/LICENSE).
+2. **Licence Commerciale** — pour usage dans un logiciel propriétaire sans
+   obligation de publier le code source. Voir
+   [LICENSE-COMMERCIAL.md](https://github.com/spockoo/Phi-Complexity/blob/main/LICENSE-COMMERCIAL.md)
+   (à partir de 200 $/an). Contact : tiloup777@outlook.fr
+
+*Les versions 0.16.1 et antérieures restent sous licence MIT.*
+*La double licence s'applique à partir de la version 0.17.0.*
+
 - **Ce wiki et la documentation** :
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — réutilisation
-  libre, y compris commerciale, à condition de créditer l'auteur. Les
-  licences Creative Commons sont faites pour les contenus rédactionnels,
-  pas pour le logiciel : le code reste sous MIT.
+  libre, y compris commerciale, à condition de créditer l'auteur.
 
 ---
 
