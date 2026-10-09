@@ -3,7 +3,7 @@
 > **phi-complexity** — Audit de code multi-langage par les invariants du nombre d'or (φ).
 > L'instrument observe sans contaminer : il mesure, il montre, il ne décide pas.
 
-Ce wiki documente les **15 commandes** de phi-complexity, les **différences entre
+Ce wiki documente les commandes de phi-complexity, les **différences entre
 versions** et les **workflows d'usage**. Il suit l'arbre `main` du dépôt
 [spockoo/Phi-Complexity](https://github.com/spockoo/Phi-Complexity).
 
@@ -30,7 +30,7 @@ versions** et les **workflows d'usage**. Il suit l'arbre `main` du dépôt
 # Depuis GitHub (recommandé — la version à jour)
 pip install git+https://github.com/spockoo/Phi-Complexity.git
 
-# Depuis PyPI (0.12.0, identique à l'arbre depuis le 2026-10-01)
+# Depuis PyPI (0.17.0 — double licence GPL v3 / Commerciale)
 pip install phi-complexity
 
 # Support multi-langages (analyseurs tree-sitter : JS, TS, Java, C, C++,
@@ -42,7 +42,7 @@ L'audit Python pur est **zéro-dépendance** (stdlib `ast` uniquement).
 Vérification :
 
 ```bash
-phi --version   # → phi-complexity 0.12.0
+phi --version   # → phi-complexity 0.17.0
 ```
 
 ---
@@ -125,6 +125,25 @@ Le diff détecte : `nouveaux_trous` (sorry apparu), `trous_repares`
 `derive_couplage` (blast radius), `derive_posterieure`. Les dérives
 informatives ne font jamais basculer le verdict. Idéal en porte de fin de
 chantier ou hook.
+
+#### `phi vigilance` — **Nouveau (0.17.0)**
+
+Détecteurs **absolus** (état unique) — complément du radar (qui est
+différentiel : avant/après). La vigilance regarde UN état et signale :
+
+- **vacuité syntaxique** : `T < T`, `False` en hypothèse, contradictions
+  par dépliage définitionnel (1 niveau)
+- **inventaire des axiomes** déclarés
+- **hypothèses inutilisées** (signal faible, pas verdict)
+
+```bash
+phi vigilance ./src/
+phi vigilance ./src/ --format json
+phi vigilance ./src/ --sans-inutilisees
+```
+
+Limites honnêtes : syntaxique seulement — ne voit pas les contradictions
+par transitivité ou arithmétique ; dépliage limité à un niveau.
 
 ---
 
@@ -314,7 +333,7 @@ oracle, entropie) en une seule surface — HTML autonome, zéro réseau.
 | **0.15.0** | *Le Témoin : radar + sismique* | `phi radar` (5 détecteurs mécaniques), `phi sismique` (mémoire des rythmes git), `phi consigner`/`phi registre`, garde constitutionnelle |
 | **0.16.0** | *Modules v110 + phi telemetry* | `sentinelle`, `markov`, `phiwrite`, `carnet`, `journal` ; `phi telemetry` (état interne exporteur Lean) |
 | **0.16.1** | *Correctif changelog* | Ajout de l'entrée changelog v0.16.0 manquante. Aucun changement de code. |
-| **0.17.0** | *Double licence* | **GPL v3 OU Licence Commerciale** (voir §8). `CONTRIBUTING.md` avec clause double licence. |
+| **0.17.0** | *Double licence* | **GPL v3 OU Licence Commerciale** (voir §8). `phi vigilance` (détecteurs absolus : vacuité, axiomes, hypothèses inutilisées). Toolchain Lean décentralisée (téléchargement SHA256, extraction sélective). Modules `cache`, `impact`, `lilith`, `portable`, `sched`, `scipy_mini`. Garde mission : registre des justifications. |
 | *dev* (main) | — | Suite complète verte au merge. |
 
 > Note d'honnêteté : les numéros 0.1.1–0.2.2 publiés avant octobre 2026
@@ -397,7 +416,10 @@ cands = candidats_cablage("leray_existence", "./lean-projet/")
 2. **Licence Commerciale** — pour usage dans un logiciel propriétaire sans
    obligation de publier le code source. Voir
    [LICENSE-COMMERCIAL.md](https://github.com/spockoo/Phi-Complexity/blob/main/LICENSE-COMMERCIAL.md)
-   (à partir de 200 $/an). Contact : tiloup777@outlook.fr
+   (29 $ CAD/mois ou 290 $ CAD/an par utilisateur). Contact : tiloup777@outlook.fr
+
+   **Souscrire :** [Mensuel — 29 $ CAD/mois](https://buy.stripe.com/3cI14nff8fSK7Ni8Vn3oA01) ·
+   [Annuel — 290 $ CAD/an](https://buy.stripe.com/14A28r8QK0XQ9Vq5Jb3oA00)
 
 *Les versions 0.16.1 et antérieures restent sous licence MIT.*
 *La double licence s'applique à partir de la version 0.17.0.*
